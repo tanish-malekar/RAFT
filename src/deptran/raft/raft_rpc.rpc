@@ -1,14 +1,18 @@
 namespace janus;
 
 abstract service Raft {
-  defer RequestVote(uint64_t arg1,
-                    uint64_t arg2 |
-                    uint64_t ret1,
-                    bool_t vote_granted);
+  // Part 1A: election only (no log metadata yet)
+  defer RequestVote(uint64_t candidate_term,
+                    uint64_t candidate_id |
+                    uint64_t current_term,
+                    bool_t   vote_granted);
 
-  defer AppendEntries(MarshallDeputy cmd |
-                      bool_t followerAppendOK);
-  defer HelloRpc(string req | string res);                       
+  // Part 1A: heartbeat-only AppendEntries
+  defer AppendEntries(uint64_t leader_term,
+                      uint64_t leader_id |
+                      uint64_t current_term,
+                      bool_t   followerAppendOK);
 
+  // Demo RPC retained
+  defer HelloRpc(string req | string res);
 }
-

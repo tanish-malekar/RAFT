@@ -6,25 +6,24 @@
 
 namespace janus {
 
-class TxData;
-
 class RaftCommo : public Communicator {
-
  public:
   RaftCommo() = delete;
-  RaftCommo(PollMgr*);
+  explicit RaftCommo(PollMgr*);
 
+  // Part 1A: elections + heartbeats
   void SendRequestVote(parid_t par_id,
-                       siteid_t site_id,
-                       uint64_t arg1,
-                       uint64_t arg2);
+                       siteid_t from_site_id,
+                       siteid_t to_site_id,
+                       uint64_t term);
 
-  void SendAppendEntries(parid_t par_id,
-                         siteid_t site_id,
-                         shared_ptr<Marshallable> cmd);
+  void SendEmptyAppendEntries(parid_t par_id,
+                              siteid_t from_site_id,
+                              siteid_t to_site_id,
+                              uint64_t term);
 
-  shared_ptr<IntEvent> 
-  SendString(parid_t par_id, siteid_t site_id, const string& msg, string* res);
+  // Optional demo method (not used by tests)
+  Future* SendString(parid_t par_id, siteid_t site_id, const string& msg, string* res);
 
   /* Do not modify this class below here */
 
@@ -37,4 +36,3 @@ class RaftCommo : public Communicator {
 };
 
 } // namespace janus
-
