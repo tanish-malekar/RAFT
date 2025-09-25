@@ -33,8 +33,3 @@ sudo apt-get install -y \
 sudo pip3 install -r requirements.txt
 ```
 
-
-## Author and acknowledgements
-Author: Shuai Mu, Julie Lee (lab 1)
-
-Many of the lab structure and the guideline text are taken from MIT 6.824. The code is based on the acedemic prototypes of previous research works including Rococo/Janus/Snow/DRP/Rolis/DepFast.
